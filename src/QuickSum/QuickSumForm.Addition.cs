@@ -17,13 +17,11 @@ public partial class QuickSumForm
         }
         catch (FormatException)
         {
-            MessageBox.Show("Lütfen geçerli sayı girin!", "Hata",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            ShowError("Ge?erli bir say? girin.", activeInput);
         }
         catch (OverflowException)
         {
-            MessageBox.Show("Sayı veya sonuç izin verilen aralığı aşıyor.",
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            ShowError(activeInput is null ? "Sonu? say? aral???n? a??yor." : "Girilen say? aral?k d???nda.", activeInput);
         }
     }
 

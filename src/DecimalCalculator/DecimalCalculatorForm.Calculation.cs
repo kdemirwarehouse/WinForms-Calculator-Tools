@@ -14,8 +14,7 @@ public partial class DecimalCalculatorForm
             activeInput = null;
             if (islem == '/' && b == 0)
             {
-                MessageBox.Show("Sıfıra bölme yapılamaz!", "Uyarı",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                ShowError("S?f?ra b?lme yap?lamaz.", txtSayi2);
                 return;
             }
             decimal sonuc = islem switch
@@ -30,13 +29,11 @@ public partial class DecimalCalculatorForm
         }
         catch (FormatException)
         {
-            MessageBox.Show("Lütfen geçerli sayı girin!", "Hata",
-                MessageBoxButtons.OK, MessageBoxIcon.Error);
+            ShowError("Ge?erli bir say? girin.", activeInput);
         }
         catch (OverflowException)
         {
-            MessageBox.Show("Sayı veya sonuç izin verilen aralığı aşıyor.",
-                "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            ShowError(activeInput is null ? "Sonu? say? aral???n? a??yor." : "Girilen say? aral?k d???nda.", activeInput);
         }
     }
 
