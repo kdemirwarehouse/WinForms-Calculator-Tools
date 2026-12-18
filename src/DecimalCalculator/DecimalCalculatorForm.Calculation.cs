@@ -5,14 +5,6 @@ public partial class DecimalCalculatorForm
     private void Hesapla(char islem)
     {
         lblSonuc.Text = "";
-        if (string.IsNullOrWhiteSpace(txtAd.Text))
-        {
-            MessageBox.Show("Ad giriniz!", "Uyarı",
-                MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            txtAd.Focus();
-            return;
-        }
-
         try
         {
             decimal a = Convert.ToDecimal(txtSayi1.Text);
@@ -32,7 +24,7 @@ public partial class DecimalCalculatorForm
                 _ => throw new ArgumentException()
             };
             lblSonuc.Text = $"Sonuç: {sonuc}";
-            MessageBox.Show($"Merhaba {txtAd.Text.Trim()}, sonuç {sonuc}.",
+            MessageBox.Show($"Sonuç: {sonuc}",
                 "Sonuç", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (FormatException)
