@@ -4,11 +4,14 @@ public partial class DecimalCalculatorForm
 {
     private void Hesapla(char islem)
     {
-        lblSonuc.Text = "";
+        lblSonuc.ForeColor = Color.Teal;
+        TextBox? activeInput = txtSayi1;
         try
         {
             decimal a = Convert.ToDecimal(txtSayi1.Text);
+            activeInput = txtSayi2;
             decimal b = Convert.ToDecimal(txtSayi2.Text);
+            activeInput = null;
             if (islem == '/' && b == 0)
             {
                 MessageBox.Show("Sıfıra bölme yapılamaz!", "Uyarı",
@@ -24,8 +27,6 @@ public partial class DecimalCalculatorForm
                 _ => throw new ArgumentException()
             };
             lblSonuc.Text = $"Sonuç: {sonuc}";
-            MessageBox.Show($"Sonuç: {sonuc}",
-                "Sonuç", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
         catch (FormatException)
         {
@@ -37,5 +38,13 @@ public partial class DecimalCalculatorForm
             MessageBox.Show("Sayı veya sonuç izin verilen aralığı aşıyor.",
                 "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
+    }
+
+    private void ShowError(string message, TextBox? input)
+    {
+        lblSonuc.ForeColor = Color.DarkRed;
+        lblSonuc.Text = message;
+        input?.Focus();
+        input?.SelectAll();
     }
 }
