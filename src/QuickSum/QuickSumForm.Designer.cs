@@ -93,6 +93,7 @@ partial class QuickSumForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Kayıt ve Toplama";
         AcceptButton = btnTopla;
+        CancelButton = btnTemizle;
         Controls.Add(lblBaslik);
         Controls.Add(label2);
         Controls.Add(txtSayi1);

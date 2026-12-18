@@ -117,6 +117,7 @@ partial class DecimalCalculatorForm
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Hesap Makinesi";
         AcceptButton = btnTopla;
+        CancelButton = btnTemizle;
         Controls.Add(lblBaslik);
         Controls.Add(label2);
         Controls.Add(txtSayi1);
