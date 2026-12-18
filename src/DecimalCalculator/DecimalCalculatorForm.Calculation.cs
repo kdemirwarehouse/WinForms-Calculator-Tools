@@ -14,7 +14,7 @@ public partial class DecimalCalculatorForm
             activeInput = null;
             if (islem == '/' && b == 0)
             {
-                ShowError("S?f?ra b?lme yap?lamaz.", txtSayi2);
+                ShowError("Sıfıra bölme yapılamaz.", txtSayi2);
                 return;
             }
             decimal sonuc = islem switch
@@ -29,11 +29,11 @@ public partial class DecimalCalculatorForm
         }
         catch (FormatException)
         {
-            ShowError("Ge?erli bir say? girin.", activeInput);
+            ShowError("Geçerli bir sayı girin.", activeInput);
         }
         catch (OverflowException)
         {
-            ShowError(activeInput is null ? "Sonu? say? aral???n? a??yor." : "Girilen say? aral?k d???nda.", activeInput);
+            ShowError(activeInput is null ? "Sonuç sayı aralığını aşıyor." : "Girilen sayı aralık dışında.", activeInput);
         }
     }
 

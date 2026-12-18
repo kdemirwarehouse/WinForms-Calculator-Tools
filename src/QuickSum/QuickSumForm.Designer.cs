@@ -19,7 +19,7 @@ partial class QuickSumForm
         lblBaslik.Location = new Point(26, 20);
         lblBaslik.Size = new Size(420, 42);
         lblBaslik.TabIndex = 0;
-        lblBaslik.Text = "Kayıt ve Toplama";
+        lblBaslik.Text = "Hızlı Toplama";
         lblBaslik.Font = new Font("Segoe UI", 17F, FontStyle.Bold);
         lblBaslik.ForeColor = Color.Teal;
 
@@ -91,7 +91,7 @@ partial class QuickSumForm
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Kayıt ve Toplama";
+        Text = "Hızlı Toplama";
         AcceptButton = btnTopla;
         CancelButton = btnTemizle;
         Controls.Add(lblBaslik);

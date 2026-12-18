@@ -17,11 +17,11 @@ public partial class QuickSumForm
         }
         catch (FormatException)
         {
-            ShowError("Ge?erli bir say? girin.", activeInput);
+            ShowError("Geçerli bir sayı girin.", activeInput);
         }
         catch (OverflowException)
         {
-            ShowError(activeInput is null ? "Sonu? say? aral???n? a??yor." : "Girilen say? aral?k d???nda.", activeInput);
+            ShowError(activeInput is null ? "Sonuç sayı aralığını aşıyor." : "Girilen sayı aralık dışında.", activeInput);
         }
     }
 
