@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Reflection;
 using System.Runtime.ExceptionServices;
 using CalculatorTools.Core;
 using DecimalCalculator;
@@ -81,6 +82,40 @@ public class FormTests
 
         Assert.Equal("5", copied);
     }
+
+    [Fact]
+    public void Shortcuts_WorkFromTheKeyboard()
+    {
+        string? copied = null;
+        OnUiThread(
+            history => new DecimalCalculatorForm(history, text => copied = text),
+            form =>
+            {
+                Enter(form, "6", "7");
+                PressAlt(form, 'a');
+                Assert.Equal("Sonuç: 42", Find<Label>(form, "lblSonuc").Text);
+
+                Press(form, "ProcessCmdKey", new Message(), Keys.Control | Keys.Shift | Keys.C);
+
+                PressAlt(form, '2');
+                Assert.True(Find<TextBox>(form, "txtSayi2").Focused);
+
+                var history = Find<ListBox>(form, "lstGecmis");
+                history.Focus();
+                history.SelectedIndex = 0;
+                Press(form, "ProcessCmdKey", new Message(), Keys.Enter);
+                Assert.Equal("42", Find<TextBox>(form, "txtSayi1").Text);
+                Assert.Empty(Find<TextBox>(form, "txtSayi2").Text);
+            });
+
+        Assert.Equal("42", copied);
+    }
+
+    private static void PressAlt(Form form, char key) => Press(form, "ProcessDialogChar", key);
+
+    // Keyboard handlers are protected, and real key presses would need the window in the foreground.
+    private static void Press(Form form, string method, params object[] arguments) =>
+        typeof(Form).GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(form, arguments);
 
     private static void Enter(Form form, string first, string second)
     {
