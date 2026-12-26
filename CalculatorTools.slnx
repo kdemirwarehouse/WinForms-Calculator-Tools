@@ -1,4 +1,7 @@
 <Solution>
-  <Project Path="src/QuickSum/QuickSum.csproj" />
-  <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
+  <Folder Name="/src/">
+    <Project Path="src/QuickSum/QuickSum.csproj" />
+    <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
+    <Project Path="src/CalculatorTools.Core/CalculatorTools.Core.csproj" />
+  </Folder>
 </Solution>
