@@ -1,11 +1,15 @@
+using CalculatorTools.Core;
+using CalculatorTools.WinForms;
+
 namespace DecimalCalculator;
 
 internal static class DecimalCalculatorApp
 {
     [STAThread]
-    static void Main()
+    private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new DecimalCalculatorForm());
+        AppHost.Run(() => new DecimalCalculatorForm(
+            new CalculationHistory(JsonHistoryStore.ForApplication("decimal-calculator"))));
     }
 }
