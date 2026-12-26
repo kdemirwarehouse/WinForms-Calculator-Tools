@@ -4,4 +4,7 @@
     <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
     <Project Path="src/CalculatorTools.Core/CalculatorTools.Core.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CalculatorTools.Core.Tests/CalculatorTools.Core.Tests.csproj" />
+  </Folder>
 </Solution>
