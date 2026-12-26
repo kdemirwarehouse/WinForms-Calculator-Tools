@@ -1,11 +1,15 @@
+using CalculatorTools.Core;
+using CalculatorTools.WinForms;
+
 namespace QuickSum;
 
 internal static class QuickSumApp
 {
     [STAThread]
-    static void Main()
+    private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new QuickSumForm());
+        AppHost.Run(() => new QuickSumForm(
+            new CalculationHistory(JsonHistoryStore.ForApplication("quicksum"))));
     }
 }

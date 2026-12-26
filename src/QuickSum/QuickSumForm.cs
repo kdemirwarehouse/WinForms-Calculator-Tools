@@ -1,9 +1,18 @@
+using System.Globalization;
+using CalculatorTools.Core;
+using CalculatorTools.WinForms;
+
 namespace QuickSum;
 
-public partial class QuickSumForm : Form
+/// <summary>Adds two signed 32-bit integers.</summary>
+public sealed class QuickSumForm : CalculatorForm
 {
-    public QuickSumForm()
+    public QuickSumForm(CalculationHistory history, Action<string>? copyToClipboard = null)
+        : base("Hızlı Toplama", "Toplam", history, copyToClipboard)
     {
-        InitializeComponent();
+        AddOperations(new OperationButton(
+            "btnTopla",
+            "&Topla",
+            (first, second) => IntegerArithmetic.Add(first, second, CultureInfo.CurrentCulture)));
     }
 }
