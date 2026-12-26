@@ -1,11 +1,12 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/QuickSum/QuickSum.csproj" />
-    <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
     <Project Path="src/CalculatorTools.Core/CalculatorTools.Core.csproj" />
     <Project Path="src/CalculatorTools.WinForms/CalculatorTools.WinForms.csproj" />
+    <Project Path="src/QuickSum/QuickSum.csproj" />
+    <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CalculatorTools.Core.Tests/CalculatorTools.Core.Tests.csproj" />
+    <Project Path="tests/CalculatorTools.WinForms.Tests/CalculatorTools.WinForms.Tests.csproj" />
   </Folder>
 </Solution>
