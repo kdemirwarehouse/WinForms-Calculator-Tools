@@ -3,6 +3,7 @@
     <Project Path="src/QuickSum/QuickSum.csproj" />
     <Project Path="src/DecimalCalculator/DecimalCalculator.csproj" />
     <Project Path="src/CalculatorTools.Core/CalculatorTools.Core.csproj" />
+    <Project Path="src/CalculatorTools.WinForms/CalculatorTools.WinForms.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CalculatorTools.Core.Tests/CalculatorTools.Core.Tests.csproj" />
